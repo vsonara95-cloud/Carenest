@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Optional: Google Search Console HTML Tag verification ke liye Google ka meta tag yahan paste karein -->
     
     <!-- PRIMARY SEO META TAGS (Google Search Ranking માટે સૌથી મહત્વના) -->
     <title>Carenest | Best Caretaker Agency in Borsad, Vadodara (Baroda), Ahmedabad & Surat</title>
@@ -149,9 +150,30 @@
             background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(10px);
         }
+        /* Highlight animation for newly submitted review card */
+        @keyframes newReviewPop {
+            0% {
+                opacity: 0;
+                transform: translateY(16px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .review-pop {
+            animation: newReviewPop 0.45s ease-out forwards;
+        }
+        /* Smooth star hover scaling */
+        .star-btn {
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+        .star-btn:hover {
+            transform: scale(1.18);
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white overflow-x-hidden">
 
     <!-- Navigation Bar -->
     <header>
@@ -170,10 +192,11 @@
                     </a>
 
                     <!-- Desktop Menu -->
-                    <div class="hidden md:flex items-center space-x-7">
+                    <div class="hidden md:flex items-center space-x-6 lg:space-x-7">
                         <a href="#services" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition" data-en="Services" data-gu="સેવાઓ">Services</a>
                         <a href="#procedures" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition" data-en="Medical Visits" data-gu="મેડિકલ વિઝિટ">Medical Visits</a>
                         <a href="#locations" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition" data-en="Cities Served" data-gu="શહેરો">Cities Served</a>
+                        <a href="#reviews" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition" data-en="Reviews & Feedback" data-gu="અભિપ્રાય અને ફીડબેક">Reviews & Feedback</a>
                         <a href="#faq" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition" data-en="FAQ" data-gu="પ્રશ્નો">FAQ</a>
                         <a href="#contact" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition" data-en="Contact Owners" data-gu="સંપર્ક">Contact Owners</a>
                     </div>
@@ -200,6 +223,7 @@
                 <a href="#services" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700" data-en="Our Services" data-gu="અમારી સેવાઓ">Our Services</a>
                 <a href="#procedures" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700" data-en="On-Call Medical Visits" data-gu="ઘરે બેઠા મેડિકલ સેવા">On-Call Medical Visits</a>
                 <a href="#locations" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700" data-en="Service Cities (Borsad, Baroda, Ahmedabad, Surat)" data-gu="અમારા કાર્યક્ષેત્ર">Service Cities (Borsad, Baroda, Ahmedabad, Surat)</a>
+                <a href="#reviews" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700" data-en="Client Reviews & Give Feedback" data-gu="ગ્રાહકોના અભિપ્રાય અને ફીડબેક આપો">Client Reviews & Give Feedback</a>
                 <a href="#faq" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700" data-en="Frequently Asked Questions" data-gu="સામાન્ય પ્રશ્નો">Frequently Asked Questions</a>
                 <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700" data-en="Contact Owners" data-gu="સંપર્ક કરો">Contact Owners</a>
                 <div class="pt-2">
@@ -250,6 +274,21 @@
                                     <div class="text-[11px] text-emerald-100 font-normal" data-en="WhatsApp Only • Mr. Vishal Sonara" data-gu="ફક્ત WhatsApp • Mr. Vishal Sonara">WhatsApp Only • Mr. Vishal Sonara</div>
                                     <div class="text-base tracking-wide">93285 37876</div>
                                 </div>
+                            </a>
+                        </div>
+
+                        <!-- Quick Client Feedback Link -->
+                        <div class="mt-6 flex items-center justify-center lg:justify-start">
+                            <a href="#feedbackFormCard" onclick="focusFeedbackForm(); return false;" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-800 transition group">
+                                <span class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </span>
+                                <span data-en="Already used our service? Share your feedback" data-gu="અમારી સેવાનો લાભ લીધો છે? તમારો અભિપ્રાય આપો">Already used our service? Share your feedback</span>
+                                <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
                             </a>
                         </div>
                     </div>
@@ -493,6 +532,211 @@
             </div>
         </section>
 
+        <!-- Client Reviews & Feedback Section -->
+        <section id="reviews" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Heading -->
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-brand-600 font-bold text-sm uppercase tracking-wider" data-en="Client Stories & Feedback" data-gu="ગ્રાહકોના અનુભવો અને અભિપ્રાય">Client Stories & Feedback</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4" data-en="Share Your Experience With Carenest" data-gu="અમારી સેવા તમને કેવી લાગી? તમારો અનુભવ શેર કરો">Share Your Experience With Carenest</h2>
+                    <p class="text-slate-600 text-base sm:text-lg" data-en="Read honest experiences from families we served across Gujarat, and leave your own feedback to help us serve you even better." data-gu="ગુજરાતભરના પરિવારોના અભિપ્રાય વાંચો અને અમારી સેવા અંગે તમારો કિંમતી ફીડબેક આપો.">
+                        Read honest experiences from families we served across Gujarat, and leave your own feedback to help us serve you even better.
+                    </p>
+                    <!-- Live Shared Reviews Status Pill -->
+                    <div class="mt-4 flex justify-center">
+                        <span id="reviewsSyncStatus" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-xs font-bold">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span>Connecting live reviews...</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Dynamic Rating Summary & Quick CTA Card -->
+                <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl mb-10">
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        <!-- Overall Score -->
+                        <div class="lg:col-span-3 text-center lg:border-r lg:border-slate-700/80 lg:pr-6">
+                            <div id="avgRatingValue" class="text-5xl font-extrabold tracking-tight text-white">5.0</div>
+                            <div id="avgRatingStars" class="flex items-center justify-center gap-1 text-amber-400 text-lg my-2">
+                                <!-- Rendered dynamically via JS -->
+                            </div>
+                            <p id="totalReviewsCount" class="text-sm text-slate-300 font-medium">Based on 6 reviews</p>
+                        </div>
+
+                        <!-- Star Rating Breakdown Bars -->
+                        <div id="ratingBreakdown" class="lg:col-span-5 space-y-2.5">
+                            <!-- Rendered dynamically via JS -->
+                        </div>
+
+                        <!-- CTA Button to Write Feedback -->
+                        <div class="lg:col-span-4 flex flex-col items-center lg:items-end text-center lg:text-right">
+                            <p class="text-sm text-slate-200 mb-3" data-en="Have our caretakers or nurses helped your family?" data-gu="શું અમારા સ્ટાફે તમારા પરિવારને સેવા આપી છે?">
+                                Have our caretakers or nurses helped your family?
+                            </p>
+                            <button type="button" onclick="focusFeedbackForm()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-extrabold shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2.5">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                <span data-en="Write a Review / Feedback" data-gu="તમારો અભિપ્રાય લખો">Write a Review / Feedback</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Filter Chips -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8" id="reviewFilters">
+                    <button type="button" onclick="filterReviews('All')" data-filter="All" class="review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-brand-600 text-white shadow-sm transition" data-en="All Services" data-gu="બધી સેવાઓ">All Services</button>
+                    <button type="button" onclick="filterReviews('Elder Care')" data-filter="Elder Care" class="review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition" data-en="Elder Care" data-gu="વડીલોની સંભાળ">Elder Care</button>
+                    <button type="button" onclick="filterReviews('Baby Care')" data-filter="Baby Care" class="review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition" data-en="Baby Care" data-gu="બાળકની સંભાળ">Baby Care</button>
+                    <button type="button" onclick="filterReviews('Nursing Care')" data-filter="Nursing Care" class="review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition" data-en="Nursing Care" data-gu="નર્સિંગ કેર">Nursing Care</button>
+                    <button type="button" onclick="filterReviews('Medical Visit')" data-filter="Medical Visit" class="review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition" data-en="Medical Visits" data-gu="મેડિકલ વિઝિટ">Medical Visits</button>
+                </div>
+
+                <!-- Dynamic Reviews Grid -->
+                <div id="reviewsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Empty State (shown if a filter has no reviews) -->
+                <div id="noReviewsState" class="hidden text-center py-10 px-4 bg-slate-50 rounded-3xl border border-dashed border-slate-300 mb-14">
+                    <i class="fa-regular fa-comment-dots text-4xl text-slate-400 mb-3"></i>
+                    <p class="text-slate-600 font-medium" data-en="No reviews yet for this category. Be the first to share your experience!" data-gu="આ સેવા માટે હજુ કોઈ અભિપ્રાય નથી. પ્રથમ અભિપ્રાય તમે આપો!">No reviews yet for this category. Be the first to share your experience!</p>
+                </div>
+
+                <!-- Interactive Client Feedback Submission Form -->
+                <div id="feedbackFormCard" class="max-w-3xl mx-auto bg-gradient-to-br from-teal-50/90 via-white to-slate-50 rounded-3xl p-6 sm:p-10 border-2 border-brand-200/80 shadow-xl scroll-mt-24">
+                    <!-- Form Container -->
+                    <div id="feedbackFormWrapper">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-xl shrink-0 shadow-md">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-extrabold text-slate-900" data-en="Share Your Experience & Feedback" data-gu="તમારો અનુભવ અને ફીડબેક આપો">Share Your Experience & Feedback</h3>
+                                <p class="text-sm text-slate-600 mt-1" data-en="Tell us how our caretaker or nursing service felt for your family." data-gu="અમારા કેરટેકર કે નર્સિંગ સ્ટાફની સેવા તમને કેવી લાગી તે અહીં જણાવો.">
+                                    Tell us how our caretaker or nursing service felt for your family.
+                                </p>
+                            </div>
+                        </div>
+
+                        <form id="clientFeedbackForm" onsubmit="submitFeedback(event)" novalidate class="space-y-6">
+                            <!-- Interactive Star Rating Selector -->
+                            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200">
+                                <label class="block text-sm font-bold text-slate-800 mb-3" data-en="How would you rate our service? *" data-gu="તમે અમારી સેવાને કેટલા સ્ટાર આપશો? *">How would you rate our service? *</label>
+                                <div class="flex flex-wrap items-center gap-4">
+                                    <div class="flex items-center gap-1" id="starPicker" role="radiogroup" aria-label="Star rating">
+                                        <button type="button" class="star-btn p-2 text-3xl sm:text-4xl text-slate-300 focus:outline-none" data-value="1" aria-label="1 star"><i class="fa-solid fa-star"></i></button>
+                                        <button type="button" class="star-btn p-2 text-3xl sm:text-4xl text-slate-300 focus:outline-none" data-value="2" aria-label="2 stars"><i class="fa-solid fa-star"></i></button>
+                                        <button type="button" class="star-btn p-2 text-3xl sm:text-4xl text-slate-300 focus:outline-none" data-value="3" aria-label="3 stars"><i class="fa-solid fa-star"></i></button>
+                                        <button type="button" class="star-btn p-2 text-3xl sm:text-4xl text-slate-300 focus:outline-none" data-value="4" aria-label="4 stars"><i class="fa-solid fa-star"></i></button>
+                                        <button type="button" class="star-btn p-2 text-3xl sm:text-4xl text-slate-300 focus:outline-none" data-value="5" aria-label="5 stars"><i class="fa-solid fa-star"></i></button>
+                                    </div>
+                                    <span id="ratingTextLabel" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-bold">
+                                        Tap a star to rate
+                                    </span>
+                                </div>
+                                <input type="hidden" id="fbRating" value="0">
+                            </div>
+
+                            <!-- Quick Highlight Chips -->
+                            <div>
+                                <span class="block text-sm font-bold text-slate-700 mb-2" data-en="What did you like most? (Optional)" data-gu="તમને સૌથી વધુ શું ગમ્યું? (વૈકલ્પિક)">What did you like most? (Optional)</span>
+                                <div class="flex flex-wrap gap-2" id="highlightChips">
+                                    <button type="button" onclick="toggleHighlightChip(this)" data-tag="Kind & Caring Staff" aria-pressed="false" class="chip-btn px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:border-brand-400 transition" data-en="Kind & Caring Staff" data-gu="પ્રેમાળ અને વિનમ્ર સ્ટાફ">Kind & Caring Staff</button>
+                                    <button type="button" onclick="toggleHighlightChip(this)" data-tag="Very Hygienic" aria-pressed="false" class="chip-btn px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:border-brand-400 transition" data-en="Very Hygienic" data-gu="સંપૂર્ણ સ્વચ્છતા">Very Hygienic</button>
+                                    <button type="button" onclick="toggleHighlightChip(this)" data-tag="On-Time Service" aria-pressed="false" class="chip-btn px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:border-brand-400 transition" data-en="On-Time Service" data-gu="સમયસર સેવા">On-Time Service</button>
+                                    <button type="button" onclick="toggleHighlightChip(this)" data-tag="Trained & Trusted" aria-pressed="false" class="chip-btn px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:border-brand-400 transition" data-en="Trained & Trusted" data-gu="અનુભવી અને વિશ્વાસુ">Trained & Trusted</button>
+                                    <button type="button" onclick="toggleHighlightChip(this)" data-tag="Quick Support" aria-pressed="false" class="chip-btn px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:border-brand-400 transition" data-en="Quick Support" data-gu="ઝડપી પ્રતિસાદ">Quick Support</button>
+                                </div>
+                            </div>
+
+                            <!-- Client Details -->
+                            <div class="grid sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="fbName" class="block text-sm font-bold text-slate-700 mb-1.5" data-en="Your Name *" data-gu="તમારું નામ *">Your Name *</label>
+                                    <input type="text" id="fbName" required maxlength="60" placeholder="e.g. Maheshbhai Shah" data-placeholder-en="e.g. Maheshbhai Shah" data-placeholder-gu="દા.ત. મહેશભાઈ શાહ" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition">
+                                </div>
+                                <div>
+                                    <label for="fbCity" class="block text-sm font-bold text-slate-700 mb-1.5" data-en="City *" data-gu="શહેર *">City *</label>
+                                    <select id="fbCity" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition">
+                                        <option value="Borsad">Borsad (બોરસદ)</option>
+                                        <option value="Vadodara (Baroda)">Vadodara / Baroda (વડોદરા)</option>
+                                        <option value="Ahmedabad">Ahmedabad (અમદાવાદ)</option>
+                                        <option value="Surat">Surat (સુરત)</option>
+                                        <option value="Anand">Anand (આણંદ)</option>
+                                        <option value="Other City">Other City (અન્ય શહેર)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="fbService" class="block text-sm font-bold text-slate-700 mb-1.5" data-en="Service Used *" data-gu="લીધેલી સેવા *">Service Used *</label>
+                                    <select id="fbService" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition">
+                                        <option value="Elder Care">Elder Care (વડીલોની સંભાળ)</option>
+                                        <option value="Baby Care">Baby Care (બાળકની સંભાળ)</option>
+                                        <option value="Nursing Care">Nursing Care (નર્સિંગ કેર)</option>
+                                        <option value="Foley's Catheter Change">Foley's Catheter Change</option>
+                                        <option value="Ryles Tube (RT)">Ryles Tube (RT)</option>
+                                        <option value="Wound Dressing">Wound Dressing (ડ્રેસિંગ)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Feedback Message -->
+                            <div>
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <label for="fbMessage" class="block text-sm font-bold text-slate-700" data-en="Your Experience / Feedback *" data-gu="તમારો અનુભવ / અભિપ્રાય *">Your Experience / Feedback *</label>
+                                    <span id="fbCharCount" class="text-xs text-slate-400 font-medium">0 / 400</span>
+                                </div>
+                                <textarea id="fbMessage" required rows="3" maxlength="400" oninput="updateCharCount()" placeholder="Share how our caretaker/nurse took care of your loved one..." data-placeholder-en="Share how our caretaker/nurse took care of your loved one..." data-placeholder-gu="અમારા સ્ટાફની સેવા, સ્વચ્છતા અને વર્તન અંગે તમારો અનુભવ લખો..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"></textarea>
+                            </div>
+
+                            <!-- Inline Validation Error Box -->
+                            <div id="fbErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 text-sm font-semibold flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-exclamation shrink-0"></i>
+                                <span id="fbErrorText"></span>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button id="fbSubmitBtn" type="submit" class="w-full py-4 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 disabled:opacity-70 disabled:cursor-not-allowed text-white font-extrabold text-base shadow-lg hover:shadow-xl transition flex items-center justify-center gap-3">
+                                <i id="fbSubmitIcon" class="fa-solid fa-paper-plane"></i>
+                                <span id="fbSubmitLabel" data-en="Post My Review & Feedback" data-gu="મારો અભિપ્રાય સબમિટ કરો">Post My Review & Feedback</span>
+                            </button>
+
+                            <p class="text-center text-xs text-slate-500 leading-relaxed" data-en="Your review appears on this website right away. You can also send a copy directly to Mr. Vishal Sonara on WhatsApp." data-gu="તમારો અભિપ્રાય તરત જ આ વેબસાઇટ પર દેખાશે. તમે WhatsApp પર પણ એક કોપી મોકલી શકો છો.">
+                                Your review appears on this website right away. You can also send a copy directly to Mr. Vishal Sonara on WhatsApp.
+                            </p>
+                        </form>
+                    </div>
+
+                    <!-- Success Thank-You State -->
+                    <div id="feedbackSuccessWrapper" class="hidden text-center py-6 space-y-5">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl shadow-inner">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-slate-900" data-en="Thank You For Your Feedback!" data-gu="તમારા કિંમતી અભિપ્રાય બદલ આભાર!">Thank You For Your Feedback!</h3>
+                            <p id="fbSuccessMessage" class="text-slate-600 text-sm sm:text-base mt-2 max-w-lg mx-auto" data-en="Your experience is now live in the reviews list above. Please share a copy on WhatsApp so our team receives it directly too." data-gu="તમારો અનુભવ હવે ઉપરની અભિપ્રાય યાદીમાં દેખાઈ રહ્યો છે. અમારી ટીમ સુધી સીધો ફીડબેક પહોંચાડવા નીચેના WhatsApp બટન પર ક્લિક કરો.">
+                                Your experience is now live in the reviews list above. Please share a copy on WhatsApp so our team receives it directly too.
+                            </p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                            <a id="fbWhatsappSendBtn" href="https://wa.me/919328537876" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg transition">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span data-en="Send Copy on WhatsApp" data-gu="WhatsApp પર ફીડબેક મોકલો">Send Copy on WhatsApp</span>
+                            </a>
+                            <button type="button" onclick="resetFeedbackView()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold transition">
+                                <i class="fa-solid fa-plus"></i>
+                                <span data-en="Write Another Review" data-gu="બીજો અભિપ્રાય લખો">Write Another Review</span>
+                            </button>
+                        </div>
+                        <div>
+                            <a href="#reviewsGrid" class="text-sm font-bold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                <span data-en="View My Review Above" data-gu="મારો અભિપ્રાય ઉપર જુઓ">View My Review Above</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- FAQ Section (Crucial for Google Search Snippets & Ranking) -->
         <section id="faq" class="py-16 bg-slate-50 border-b border-slate-200">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -607,11 +851,11 @@
                                 <div class="grid sm:grid-cols-2 gap-5">
                                     <div>
                                         <label for="custName" class="block text-sm font-bold text-slate-700 mb-1.5" data-en="Your Name *" data-gu="તમારું નામ *">Your Name *</label>
-                                        <input type="text" id="custName" required placeholder="e.g. Rajesh Patel" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition">
+                                        <input type="text" id="custName" required placeholder="e.g. Rajesh Patel" data-placeholder-en="e.g. Rajesh Patel" data-placeholder-gu="દા.ત. રાજેશ પટેલ" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition">
                                     </div>
                                     <div>
                                         <label for="custPhone" class="block text-sm font-bold text-slate-700 mb-1.5" data-en="Your Mobile Number *" data-gu="તમારો મોબાઈલ નંબર *">Your Mobile Number *</label>
-                                        <input type="tel" id="custPhone" required placeholder="e.g. 98765 43210" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition">
+                                        <input type="tel" id="custPhone" required placeholder="e.g. 98765 43210" data-placeholder-en="e.g. 98765 43210" data-placeholder-gu="દા.ત. 98765 43210" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition">
                                     </div>
                                 </div>
 
@@ -665,7 +909,7 @@
 
                                 <div>
                                     <label for="custNotes" class="block text-sm font-bold text-slate-700 mb-1.5" data-en="Patient Condition / Notes (Optional)" data-gu="દર્દીની વિગત (વૈકલ્પિક)">Patient Condition / Notes (Optional)</label>
-                                    <textarea id="custNotes" rows="2" placeholder="Write any specific requirement..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"></textarea>
+                                    <textarea id="custNotes" rows="2" placeholder="Write any specific requirement..." data-placeholder-en="Write any specific requirement..." data-placeholder-gu="કોઈ ખાસ જરૂરિયાત હોય તો અહીં લખો..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"></textarea>
                                 </div>
 
                                 <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-lg hover:shadow-xl transition flex items-center justify-center gap-3">
@@ -725,14 +969,716 @@
     </div>
 
     <!-- Custom Toast Notification -->
-    <div id="toast" class="fixed top-24 right-4 z-50 hidden bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 transition-all">
-        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <div id="toast" class="fixed top-24 right-4 z-50 hidden bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 transition-all max-w-[90vw]">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg shrink-0"></i>
         <span id="toastMsg" class="text-sm font-medium">Redirecting to WhatsApp...</span>
     </div>
 
     <script>
         // Set current year in footer
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Storage keys used when external Firebase config is not yet added
+        const REVIEWS_STORAGE_KEY = 'carenest_client_reviews_v1';
+        const LOCAL_AUTHOR_KEY = 'carenest_local_author_id';
+
+        // Default sample reviews shown to demonstrate the experience section across cities
+        const DEFAULT_REVIEWS = [
+            {
+                id: 'sample-1',
+                name: 'Rameshbhai Patel',
+                city: 'Borsad',
+                service: 'Elder Care',
+                rating: 5,
+                highlights: ['Kind & Caring Staff', 'On-Time Service'],
+                message: 'Carenest provided a very polite and experienced 24-hour caretaker for my father in Borsad. Medicines and meals were always given on time.',
+                dateLabel: '12 Nov 2026',
+                isUserSubmitted: false
+            },
+            {
+                id: 'sample-2',
+                name: 'Komal Desai',
+                city: 'Vadodara (Baroda)',
+                service: 'Baby Care',
+                rating: 5,
+                highlights: ['Very Hygienic', 'Trained & Trusted'],
+                message: 'Very caring and hygienic newborn baby caretaker in Alkapuri, Baroda. As new parents, we felt completely safe and supported.',
+                dateLabel: '19 Nov 2026',
+                isUserSubmitted: false
+            },
+            {
+                id: 'sample-3',
+                name: 'Nilesh Shah',
+                city: 'Ahmedabad',
+                service: 'Nursing Care',
+                rating: 5,
+                highlights: ['Trained & Trusted', 'Quick Support'],
+                message: 'After my mother was discharged from the hospital in Ahmedabad, their nursing staff took excellent care of her BP, sugar monitoring, and daily comfort.',
+                dateLabel: '28 Nov 2026',
+                isUserSubmitted: false
+            },
+            {
+                id: 'sample-4',
+                name: 'Hiteshbhai Mehta',
+                city: 'Surat',
+                service: "Foley's Catheter Change",
+                rating: 5,
+                highlights: ['On-Time Service', 'Very Hygienic'],
+                message: 'Quick home visit for catheter change in Adajan, Surat. Sterile procedure and very gentle with our elderly grandfather.',
+                dateLabel: '04 Dec 2026',
+                isUserSubmitted: false
+            },
+            {
+                id: 'sample-5',
+                name: 'Priyaben Joshi',
+                city: 'Anand',
+                service: 'Wound Dressing',
+                rating: 4,
+                highlights: ['Very Hygienic', 'Kind & Caring Staff'],
+                message: 'Regular home visit dressing service in Anand saved us from daily hospital trips. Very neat and professional nursing staff.',
+                dateLabel: '11 Dec 2026',
+                isUserSubmitted: false
+            },
+            {
+                id: 'sample-6',
+                name: 'Bhavesh Solanki',
+                city: 'Borsad',
+                service: 'Ryles Tube (RT)',
+                rating: 5,
+                highlights: ['Quick Support', 'Trained & Trusted'],
+                message: 'Very responsive team in Borsad. Nurse arrived promptly for RT insertion at home and explained feeding care patiently.',
+                dateLabel: '18 Dec 2026',
+                isUserSubmitted: false
+            }
+        ];
+
+        // Bilingual rating text labels
+        const RATING_LABELS = {
+            0: { en: 'Tap a star to rate', gu: 'રેટિંગ આપવા સ્ટાર પસંદ કરો' },
+            1: { en: '1/5 • Needs Improvement', gu: '૧/૫ • સુધારાની જરૂર' },
+            2: { en: '2/5 • Fair Experience', gu: '૨/૫ • સામાન્ય અનુભવ' },
+            3: { en: '3/5 • Good Service', gu: '૩/૫ • સારી સેવા' },
+            4: { en: '4/5 • Very Good!', gu: '૪/૫ • ઘણી સારી સેવા!' },
+            5: { en: '5/5 • Excellent Service!', gu: '૫/૫ • ઉત્તમ સેવા!' }
+        };
+
+        // Persistent local author ID for author-only delete in localStorage fallback mode
+        function getOrCreateLocalAuthorId() {
+            try {
+                let id = localStorage.getItem(LOCAL_AUTHOR_KEY);
+                if (!id) {
+                    id = 'local-author-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+                    localStorage.setItem(LOCAL_AUTHOR_KEY, id);
+                }
+                return id;
+            } catch (error) {
+                return 'local-author-session';
+            }
+        }
+
+        // Application state
+        let currentLang = 'en';
+        let activeReviewFilter = 'All';
+        let selectedRating = 0;
+        let selectedHighlights = [];
+        let pendingDeleteId = null;
+        let pendingHighlightId = null;
+        let sharedReviews = [];
+        let activeUserId = getOrCreateLocalAuthorId();
+        let reviewsSyncState = 'connecting'; // 'connecting' | 'live' | 'local' | 'error'
+
+        // Update the live sync status badge above the reviews summary card
+        function updateSyncStatusUI() {
+            const badge = document.getElementById('reviewsSyncStatus');
+            if (!badge) return;
+
+            const states = {
+                connecting: {
+                    cls: 'bg-slate-100 text-slate-600 border-slate-200',
+                    dot: 'bg-amber-400 animate-pulse',
+                    en: 'Connecting live reviews...',
+                    gu: 'લાઈવ અભિપ્રાય કનેક્ટ થઈ રહ્યા છે...'
+                },
+                live: {
+                    cls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                    dot: 'bg-emerald-500',
+                    en: 'Live • All client feedback is visible to everyone',
+                    gu: 'લાઈવ • દરેક ગ્રાહકનો અભિપ્રાય બધાને દેખાય છે'
+                },
+                local: {
+                    cls: 'bg-sky-50 text-sky-800 border-sky-200',
+                    dot: 'bg-sky-500',
+                    en: 'Device mode • Saved here & shareable on WhatsApp',
+                    gu: 'આ ડિવાઇસમાં સેવ • WhatsApp પર પણ મોકલી શકાય'
+                },
+                error: {
+                    cls: 'bg-rose-50 text-rose-800 border-rose-200',
+                    dot: 'bg-rose-500',
+                    en: 'Offline • Showing saved & sample reviews',
+                    gu: 'ઓફલાઈન • સેવ કરેલા અને ઉદાહરણ અભિપ્રાય'
+                }
+            };
+
+            const cfg = states[reviewsSyncState] || states.connecting;
+            badge.className = `inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-bold ${cfg.cls}`;
+            badge.innerHTML = `<span class="w-2 h-2 rounded-full ${cfg.dot}"></span><span>${escapeHtml(cfg[currentLang] || cfg.en)}</span>`;
+        }
+
+        // Bridges called by the Firebase module script
+        window.setReviewsSyncStatus = function (status) {
+            reviewsSyncState = status;
+            updateSyncStatusUI();
+            if (status === 'local' || status === 'error') {
+                sharedReviews = loadUserReviews();
+                renderReviews();
+            }
+        };
+
+        window.setActiveUserId = function (uid) {
+            if (uid) {
+                activeUserId = uid;
+                renderReviews();
+            }
+        };
+
+        window.applyCloudReviews = function (cloudReviews) {
+            sharedReviews = Array.isArray(cloudReviews) ? cloudReviews : [];
+            const highlightId = pendingHighlightId;
+            pendingHighlightId = null;
+            renderReviews(highlightId);
+        };
+
+        // Safely escape user-generated text before rendering in HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = String(text ?? '');
+            return div.innerHTML;
+        }
+
+        // Map medical procedure services into the "Medical Visit" filter bucket
+        function getServiceCategory(serviceName) {
+            if (
+                serviceName === "Foley's Catheter Change" ||
+                serviceName === 'Ryles Tube (RT)' ||
+                serviceName === 'Wound Dressing'
+            ) {
+                return 'Medical Visit';
+            }
+            return serviceName;
+        }
+
+        // Safely read locally saved reviews from localStorage (fallback when no Firebase config is set)
+        function loadUserReviews() {
+            try {
+                const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (error) {
+                console.warn('Unable to load stored reviews:', error);
+                return [];
+            }
+        }
+
+        // Safely save locally submitted reviews to localStorage (fallback when no Firebase config is set)
+        function saveUserReviews(reviewsArray) {
+            try {
+                localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviewsArray));
+            } catch (error) {
+                console.warn('Unable to save reviews:', error);
+            }
+        }
+
+        // Get combined list: newest live/saved client reviews first, then default sample reviews
+        function getAllReviews() {
+            const seen = new Set();
+            const combined = [];
+            for (const review of [...sharedReviews, ...DEFAULT_REVIEWS]) {
+                if (review && review.id && !seen.has(review.id)) {
+                    seen.add(review.id);
+                    combined.push(review);
+                }
+            }
+            return combined;
+        }
+
+        // Generate 2-letter avatar initials
+        function getInitials(name) {
+            const parts = String(name || 'CL').trim().split(/\s+/);
+            if (parts.length >= 2) {
+                return (parts[0][0] + parts[1][0]).toUpperCase();
+            }
+            return parts[0].substring(0, 2).toUpperCase();
+        }
+
+        // Render star icons HTML for a numeric rating
+        function renderStarsHtml(rating, sizeClass = 'text-sm') {
+            let html = '';
+            const fullStars = Math.floor(rating);
+            const hasHalf = rating - fullStars >= 0.4;
+            for (let i = 1; i <= 5; i++) {
+                if (i <= fullStars) {
+                    html += `<i class="fa-solid fa-star text-amber-400 ${sizeClass}"></i>`;
+                } else if (i === fullStars + 1 && hasHalf) {
+                    html += `<i class="fa-solid fa-star-half-stroke text-amber-400 ${sizeClass}"></i>`;
+                } else {
+                    html += `<i class="fa-regular fa-star text-slate-300 ${sizeClass}"></i>`;
+                }
+            }
+            return html;
+        }
+
+        // Render overall rating summary & breakdown bars
+        function renderRatingSummary(allReviews) {
+            const total = allReviews.length;
+            const avg = total > 0
+                ? allReviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / total
+                : 0;
+
+            document.getElementById('avgRatingValue').textContent = avg.toFixed(1);
+            document.getElementById('avgRatingStars').innerHTML = renderStarsHtml(avg, 'text-lg');
+            document.getElementById('totalReviewsCount').textContent =
+                currentLang === 'gu'
+                    ? `કુલ ${total} અભિપ્રાય પર આધારિત`
+                    : `Based on ${total} ${total === 1 ? 'review' : 'reviews'}`;
+
+            // Star breakdown rows (5 down to 1)
+            const breakdownEl = document.getElementById('ratingBreakdown');
+            let barsHtml = '';
+            for (let star = 5; star >= 1; star--) {
+                const count = allReviews.filter(r => Number(r.rating) === star).length;
+                const percent = total > 0 ? Math.round((count / total) * 100) : 0;
+                barsHtml += `
+                    <div class="flex items-center gap-3 text-xs sm:text-sm">
+                        <span class="w-10 font-bold text-slate-200 flex items-center gap-1">${star} <i class="fa-solid fa-star text-amber-400 text-[11px]"></i></span>
+                        <div class="flex-1 h-2.5 bg-slate-700/80 rounded-full overflow-hidden">
+                            <div class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                        </div>
+                        <span class="w-8 text-right text-slate-300 font-medium">${count}</span>
+                    </div>
+                `;
+            }
+            breakdownEl.innerHTML = barsHtml;
+        }
+
+        // Render filtered reviews list in the grid
+        function renderReviews(newestReviewId = null) {
+            const allReviews = getAllReviews();
+            renderRatingSummary(allReviews);
+
+            const filtered = activeReviewFilter === 'All'
+                ? allReviews
+                : allReviews.filter(r => getServiceCategory(r.service) === activeReviewFilter);
+
+            const grid = document.getElementById('reviewsGrid');
+            const emptyState = document.getElementById('noReviewsState');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            const avatarColors = [
+                'bg-teal-100 text-teal-800',
+                'bg-amber-100 text-amber-800',
+                'bg-sky-100 text-sky-800',
+                'bg-emerald-100 text-emerald-800',
+                'bg-rose-100 text-rose-800',
+                'bg-indigo-100 text-indigo-800'
+            ];
+
+            grid.innerHTML = filtered.map((review, index) => {
+                const avatarStyle = avatarColors[index % avatarColors.length];
+                const isNew = review.id === newestReviewId;
+                const safeId = String(review.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+                const isAuthor = review.isUserSubmitted && review.authorId === activeUserId;
+
+                let badgeText = currentLang === 'gu' ? 'ઉદાહરણ અભિપ્રાય' : 'Sample Review';
+                let badgeClass = 'bg-slate-100 text-slate-600 border-slate-200';
+                if (isAuthor) {
+                    badgeText = currentLang === 'gu' ? 'તમારો અભિપ્રાય' : 'Your Review';
+                    badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                } else if (review.isUserSubmitted) {
+                    badgeText = currentLang === 'gu' ? 'ગ્રાહક અભિપ્રાય' : 'Client Review';
+                    badgeClass = 'bg-brand-100 text-brand-800 border-brand-200';
+                }
+
+                const tagsHtml = Array.isArray(review.highlights) && review.highlights.length > 0
+                    ? `<div class="flex flex-wrap gap-1.5 mt-4">
+                        ${review.highlights.map(tag => `
+                            <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 border border-brand-100 text-[11px] font-semibold">
+                                <i class="fa-solid fa-check mr-1 text-[10px]"></i>${escapeHtml(tag)}
+                            </span>
+                        `).join('')}
+                       </div>`
+                    : '';
+
+                // Inline delete confirmation restricted to the author
+                let deleteControlsHtml = '';
+                if (isAuthor) {
+                    if (pendingDeleteId === safeId) {
+                        deleteControlsHtml = `
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="confirmDeleteReview('${safeId}')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition">
+                                    ${currentLang === 'gu' ? 'હટાવો' : 'Delete'}
+                                </button>
+                                <button type="button" onclick="cancelDeleteReview()" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+                                    ${currentLang === 'gu' ? 'રદ' : 'Cancel'}
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        deleteControlsHtml = `
+                            <button type="button" onclick="requestDeleteReview('${safeId}')" title="Remove your review" class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition" aria-label="Remove review">
+                                <i class="fa-regular fa-trash-can text-xs"></i>
+                            </button>
+                        `;
+                    }
+                }
+
+                return `
+                    <article class="bg-slate-50 rounded-3xl p-6 border ${review.isUserSubmitted ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} shadow-sm hover:shadow-md transition flex flex-col justify-between ${isNew ? 'review-pop ring-2 ring-brand-400' : ''}">
+                        <div>
+                            <!-- Top Row: Stars & Badge -->
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <div class="flex items-center gap-1" aria-label="${Number(review.rating)} out of 5 stars">
+                                    ${renderStarsHtml(Number(review.rating), 'text-sm')}
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}">
+                                        ${badgeText}
+                                    </span>
+                                    ${deleteControlsHtml}
+                                </div>
+                            </div>
+
+                            <!-- Review Text -->
+                            <p class="text-slate-700 text-sm leading-relaxed">
+                                "${escapeHtml(review.message)}"
+                            </p>
+
+                            <!-- Highlight Tags -->
+                            ${tagsHtml}
+                        </div>
+
+                        <!-- Bottom Author Meta -->
+                        <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-200/80">
+                            <div class="w-10 h-10 rounded-full ${avatarStyle} flex items-center justify-center font-extrabold text-xs shrink-0">
+                                ${escapeHtml(getInitials(review.name))}
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(review.name)}</h4>
+                                <p class="text-xs text-slate-500 truncate">
+                                    <i class="fa-solid fa-location-dot text-brand-600 mr-1"></i>${escapeHtml(review.city)} • ${escapeHtml(review.service)}
+                                </p>
+                                ${review.dateLabel ? `<p class="text-[11px] text-slate-400 mt-0.5 truncate"><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(review.dateLabel)}</p>` : ''}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Filter reviews by service category
+        function filterReviews(filterValue) {
+            activeReviewFilter = filterValue;
+            document.querySelectorAll('.review-filter-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-filter') === filterValue;
+                if (isActive) {
+                    btn.className = 'review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-brand-600 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition';
+                }
+            });
+            renderReviews();
+        }
+
+        // Inline delete handlers for user-submitted reviews
+        function requestDeleteReview(id) {
+            pendingDeleteId = id;
+            renderReviews();
+        }
+        function cancelDeleteReview() {
+            pendingDeleteId = null;
+            renderReviews();
+        }
+        async function confirmDeleteReview(id) {
+            try {
+                if (window.CarenestCloud && window.CarenestCloud.isConfigured()) {
+                    const deleted = await window.CarenestCloud.deleteReview(id);
+                    if (!deleted) {
+                        showToast(currentLang === 'gu' ? 'અભિપ્રાય હટાવી શકાયો નથી' : 'Could not remove review. Please try again.');
+                        return;
+                    }
+                } else {
+                    sharedReviews = sharedReviews.filter(r => r.id !== id);
+                    saveUserReviews(sharedReviews);
+                    renderReviews();
+                }
+                pendingDeleteId = null;
+                showToast(currentLang === 'gu' ? 'અભિપ્રાય હટાવી દેવામાં આવ્યો છે' : 'Review removed');
+            } catch (error) {
+                console.error('Delete review error:', error);
+                showToast(currentLang === 'gu' ? 'ભૂલ આવી છે, ફરી પ્રયત્ન કરો' : 'Error removing review. Please retry.');
+            }
+        }
+
+        // Toggle submit button loading state
+        function setFeedbackSubmitting(isSubmitting) {
+            const btn = document.getElementById('fbSubmitBtn');
+            const icon = document.getElementById('fbSubmitIcon');
+            const label = document.getElementById('fbSubmitLabel');
+            if (!btn || !icon || !label) return;
+
+            btn.disabled = isSubmitting;
+            if (isSubmitting) {
+                icon.className = 'fa-solid fa-spinner fa-spin';
+                label.textContent = currentLang === 'gu' ? 'સબમિટ થઈ રહ્યું છે...' : 'Publishing your review...';
+            } else {
+                icon.className = 'fa-solid fa-paper-plane';
+                label.textContent = label.getAttribute(`data-${currentLang}`);
+            }
+        }
+
+        // Handle feedback submission -> publishes live to shared database (or localStorage fallback) + prepares WhatsApp link
+        async function submitFeedback(event) {
+            event.preventDefault();
+            hideFeedbackError();
+
+            const rating = Number(document.getElementById('fbRating').value);
+            const name = document.getElementById('fbName').value.trim();
+            const city = document.getElementById('fbCity').value;
+            const service = document.getElementById('fbService').value;
+            const message = document.getElementById('fbMessage').value.trim();
+
+            if (rating < 1 || rating > 5) {
+                showFeedbackError(
+                    currentLang === 'gu'
+                        ? 'કૃપા કરીને ૧ થી ૫ સ્ટાર રેટિંગ પસંદ કરો.'
+                        : 'Please select a star rating from 1 to 5.'
+                );
+                return;
+            }
+            if (!name) {
+                showFeedbackError(
+                    currentLang === 'gu'
+                        ? 'કૃપા કરીને તમારું નામ લખો.'
+                        : 'Please enter your name.'
+                );
+                return;
+            }
+            if (message.length < 5) {
+                showFeedbackError(
+                    currentLang === 'gu'
+                        ? 'કૃપા કરીને તમારો અનુભવ થોડા શબ્દોમાં લખો.'
+                        : 'Please write a brief note about your experience.'
+                );
+                return;
+            }
+
+            const reviewPayload = {
+                name,
+                city,
+                service,
+                rating,
+                highlights: [...selectedHighlights],
+                message,
+                dateLabel: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+                createdAt: Date.now()
+            };
+
+            setFeedbackSubmitting(true);
+
+            try {
+                let savedId = null;
+
+                if (window.CarenestCloud && window.CarenestCloud.isConfigured()) {
+                    savedId = await window.CarenestCloud.saveReview(reviewPayload);
+                    if (!savedId) {
+                        throw new Error('Review could not be saved to shared storage.');
+                    }
+                    pendingHighlightId = savedId;
+                } else {
+                    // Persistent local fallback when Firebase config is not yet added
+                    const localReview = {
+                        ...reviewPayload,
+                        id: 'local-' + Date.now(),
+                        authorId: activeUserId,
+                        isUserSubmitted: true
+                    };
+                    savedId = localReview.id;
+                    sharedReviews = [localReview, ...sharedReviews];
+                    saveUserReviews(sharedReviews);
+                }
+
+                // Reset filter to All so the newly submitted review is guaranteed visible
+                activeReviewFilter = 'All';
+                document.querySelectorAll('.review-filter-btn').forEach(btn => {
+                    const isActive = btn.getAttribute('data-filter') === 'All';
+                    btn.className = isActive
+                        ? 'review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-brand-600 text-white shadow-sm transition'
+                        : 'review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition';
+                });
+
+                renderReviews(savedId);
+
+                // Prepare WhatsApp share link so owner Mr. Vishal Sonara receives a copy directly
+                const starsText = '⭐'.repeat(rating);
+                let waText = `*New Client Feedback - Carenest Website*\n\n`;
+                waText += `Rating: ${starsText} (${rating}/5)\n`;
+                waText += `Name: ${name}\n`;
+                waText += `City: ${city}\n`;
+                waText += `Service: ${service}\n`;
+                if (selectedHighlights.length > 0) {
+                    waText += `Highlights: ${selectedHighlights.join(', ')}\n`;
+                }
+                waText += `Feedback: ${message}`;
+
+                const waBtn = document.getElementById('fbWhatsappSendBtn');
+                waBtn.href = `https://wa.me/919328537876?text=${encodeURIComponent(waText)}`;
+
+                // Swap to thank-you view
+                document.getElementById('feedbackFormWrapper').classList.add('hidden');
+                document.getElementById('feedbackSuccessWrapper').classList.remove('hidden');
+
+                showToast(
+                    currentLang === 'gu'
+                        ? 'તમારો અભિપ્રાય વેબસાઇટ પર ઉમેરાઈ ગયો છે!'
+                        : 'Thank you! Your review has been added to the website.'
+                );
+            } catch (error) {
+                console.error('Failed to publish feedback:', error);
+                showFeedbackError(
+                    currentLang === 'gu'
+                        ? 'અભિપ્રાય સેવ કરવામાં ભૂલ આવી. કૃપા કરીને થોડી વાર પછી ફરી પ્રયત્ન કરો.'
+                        : 'Unable to publish your review right now. Please check your connection and try again.'
+                );
+            } finally {
+                setFeedbackSubmitting(false);
+            }
+        }
+
+        // Show / hide inline feedback validation message
+        function showFeedbackError(message) {
+            const box = document.getElementById('fbErrorBox');
+            document.getElementById('fbErrorText').textContent = message;
+            box.classList.remove('hidden');
+        }
+        function hideFeedbackError() {
+            document.getElementById('fbErrorBox').classList.add('hidden');
+        }
+
+        // Smooth scroll to feedback form and focus name input
+        function focusFeedbackForm() {
+            resetFeedbackView();
+            const card = document.getElementById('feedbackFormCard');
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(() => {
+                document.getElementById('fbName').focus({ preventScroll: true });
+            }, 550);
+        }
+
+        // Update visual state of star picker buttons and rating label
+        function updateStarPickerUI(activeRating) {
+            const buttons = document.querySelectorAll('#starPicker .star-btn');
+            buttons.forEach(btn => {
+                const value = Number(btn.getAttribute('data-value'));
+                if (value <= activeRating) {
+                    btn.classList.add('text-amber-400');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.add('text-slate-300');
+                    btn.classList.remove('text-amber-400');
+                }
+                btn.setAttribute('aria-checked', value === selectedRating ? 'true' : 'false');
+            });
+
+            const labelEl = document.getElementById('ratingTextLabel');
+            if (labelEl) {
+                const entry = RATING_LABELS[activeRating] || RATING_LABELS[0];
+                labelEl.textContent = entry[currentLang] || entry.en;
+            }
+        }
+
+        // Bind click and hover listeners for the interactive 1-5 star rating selector
+        function setupStarPicker() {
+            const picker = document.getElementById('starPicker');
+            if (!picker) return;
+
+            const buttons = picker.querySelectorAll('.star-btn');
+            buttons.forEach(btn => {
+                const value = Number(btn.getAttribute('data-value'));
+
+                btn.addEventListener('click', () => {
+                    selectedRating = value;
+                    document.getElementById('fbRating').value = String(value);
+                    updateStarPickerUI(value);
+                    hideFeedbackError();
+                });
+
+                btn.addEventListener('mouseenter', () => {
+                    updateStarPickerUI(value);
+                });
+            });
+
+            picker.addEventListener('mouseleave', () => {
+                updateStarPickerUI(selectedRating);
+            });
+
+            updateStarPickerUI(selectedRating);
+        }
+
+        // Toggle quick highlight tags inside the feedback form
+        function toggleHighlightChip(button) {
+            const tag = button.getAttribute('data-tag');
+            if (!tag) return;
+
+            const idx = selectedHighlights.indexOf(tag);
+            if (idx >= 0) {
+                selectedHighlights.splice(idx, 1);
+                button.classList.remove('bg-brand-600', 'text-white', 'border-brand-600', 'shadow-sm');
+                button.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+                button.setAttribute('aria-pressed', 'false');
+            } else {
+                selectedHighlights.push(tag);
+                button.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+                button.classList.add('bg-brand-600', 'text-white', 'border-brand-600', 'shadow-sm');
+                button.setAttribute('aria-pressed', 'true');
+            }
+        }
+
+        // Update live character counter for the feedback textarea
+        function updateCharCount() {
+            const textarea = document.getElementById('fbMessage');
+            const counter = document.getElementById('fbCharCount');
+            if (!textarea || !counter) return;
+
+            const maxLen = textarea.getAttribute('maxlength') || 400;
+            counter.textContent = `${textarea.value.length} / ${maxLen}`;
+        }
+
+        // Reset feedback form to write another review
+        function resetFeedbackView() {
+            document.getElementById('clientFeedbackForm').reset();
+            selectedRating = 0;
+            selectedHighlights = [];
+            document.getElementById('fbRating').value = '0';
+            updateStarPickerUI(0);
+            updateCharCount();
+            hideFeedbackError();
+
+            document.querySelectorAll('#highlightChips .chip-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white', 'border-brand-600', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+                btn.setAttribute('aria-pressed', 'false');
+            });
+
+            document.getElementById('feedbackSuccessWrapper').classList.add('hidden');
+            document.getElementById('feedbackFormWrapper').classList.remove('hidden');
+        }
 
         // Mobile Menu Toggle
         function toggleMobileMenu() {
@@ -741,7 +1687,6 @@
         }
 
         // Bilingual Language Toggle (English <-> Gujarati)
-        let currentLang = 'en';
         function toggleLanguage() {
             currentLang = currentLang === 'en' ? 'gu' : 'en';
             const label = document.getElementById('langLabel');
@@ -750,6 +1695,14 @@
             document.querySelectorAll('[data-en]').forEach(el => {
                 el.textContent = el.getAttribute(`data-${currentLang}`);
             });
+
+            document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+                el.setAttribute('placeholder', el.getAttribute(`data-placeholder-${currentLang}`));
+            });
+
+            updateStarPickerUI(selectedRating);
+            updateSyncStatusUI();
+            renderReviews();
 
             showToast(currentLang === 'gu' ? 'ભાષા ગુજરાતીમાં બદલાઈ ગઈ છે' : 'Language switched to English');
         }
@@ -765,12 +1718,14 @@
         }
 
         // Show custom toast notification
+        let toastTimer = null;
         function showToast(message) {
             const toast = document.getElementById('toast');
             const toastMsg = document.getElementById('toastMsg');
             toastMsg.textContent = message;
             toast.classList.remove('hidden');
-            setTimeout(() => {
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
                 toast.classList.add('hidden');
             }, 3000);
         }
@@ -801,6 +1756,168 @@
             const whatsappUrl = `https://wa.me/919328537876?text=${message}`;
             window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         }
+
+        // Initialize reviews and interactive star picker on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            sharedReviews = loadUserReviews();
+            setupStarPicker();
+            updateSyncStatusUI();
+            renderReviews();
+        });
+    </script>
+
+    <!-- Real-Time Cloud Sync for Public Client Reviews -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Apne domain par host karte waqt sabhi visitors ko live reviews dikhane ke liye:
+        // null ki jagah apna Firebase Web App config paste karein (guide file me steps dekhein).
+        const EXTERNAL_FIREBASE_CONFIG = null;
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'carenest-home-care';
+        let firebaseConfig = EXTERNAL_FIREBASE_CONFIG;
+
+        if (!firebaseConfig) {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    firebaseConfig = typeof __firebase_config === 'string'
+                        ? JSON.parse(__firebase_config)
+                        : __firebase_config;
+                }
+            } catch (parseErr) {
+                console.error('Could not parse cloud configuration:', parseErr);
+                firebaseConfig = null;
+            }
+        }
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let reviewsColRef = null;
+        let unsubscribeReviews = null;
+        let initPromise = null;
+
+        // Initialize authentication FIRST, then subscribe to live public reviews collection
+        function initReviewsCloud() {
+            if (initPromise) return initPromise;
+
+            initPromise = (async () => {
+                if (!firebaseConfig) {
+                    window.setReviewsSyncStatus?.('local');
+                    return false;
+                }
+
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    // Authenticate before issuing any Firestore queries
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    currentUser = auth.currentUser;
+                    if (!currentUser) {
+                        window.setReviewsSyncStatus?.('error');
+                        return false;
+                    }
+
+                    window.setActiveUserId?.(currentUser.uid);
+
+                    // Public path for shared reviews visible to all website visitors
+                    reviewsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'reviews');
+
+                    if (typeof unsubscribeReviews === 'function') {
+                        unsubscribeReviews();
+                    }
+
+                    // Simple collection listener; sort newest-first in JavaScript memory
+                    unsubscribeReviews = onSnapshot(
+                        reviewsColRef,
+                        (snapshot) => {
+                            const fetchedReviews = [];
+                            snapshot.forEach((docSnap) => {
+                                const data = docSnap.data() || {};
+                                fetchedReviews.push({
+                                    id: docSnap.id,
+                                    name: String(data.name || 'Client'),
+                                    city: String(data.city || 'Gujarat'),
+                                    service: String(data.service || 'Elder Care'),
+                                    rating: Math.min(5, Math.max(1, Number(data.rating) || 5)),
+                                    highlights: Array.isArray(data.highlights) ? data.highlights.map(String) : [],
+                                    message: String(data.message || ''),
+                                    dateLabel: String(data.dateLabel || ''),
+                                    createdAt: Number(data.createdAt) || 0,
+                                    authorId: String(data.authorId || ''),
+                                    isUserSubmitted: true
+                                });
+                            });
+
+                            fetchedReviews.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                            window.applyCloudReviews?.(fetchedReviews);
+                            window.setReviewsSyncStatus?.('live');
+                        },
+                        (error) => {
+                            console.error('Error listening to live reviews:', error);
+                            window.setReviewsSyncStatus?.('error');
+                        }
+                    );
+
+                    return true;
+                } catch (error) {
+                    console.error('Failed to initialize live reviews:', error);
+                    window.setReviewsSyncStatus?.('error');
+                    return false;
+                }
+            })();
+
+            return initPromise;
+        }
+
+        // Public bridge used by the feedback form and delete controls
+        window.CarenestCloud = {
+            isConfigured() {
+                return Boolean(firebaseConfig);
+            },
+            async ensureReady() {
+                return initReviewsCloud();
+            },
+            async saveReview(payload) {
+                if (!firebaseConfig) return null;
+                await initReviewsCloud();
+                if (!currentUser || !db || !reviewsColRef) return null;
+
+                const docRef = await addDoc(reviewsColRef, {
+                    name: String(payload.name || '').trim(),
+                    city: String(payload.city || ''),
+                    service: String(payload.service || ''),
+                    rating: Math.min(5, Math.max(1, Number(payload.rating) || 5)),
+                    highlights: Array.isArray(payload.highlights) ? payload.highlights.map(String) : [],
+                    message: String(payload.message || '').trim(),
+                    dateLabel: String(payload.dateLabel || ''),
+                    createdAt: Number(payload.createdAt) || Date.now(),
+                    authorId: currentUser.uid
+                });
+
+                return docRef.id;
+            },
+            async deleteReview(reviewId) {
+                if (!firebaseConfig || !reviewId) return false;
+                await initReviewsCloud();
+                if (!currentUser || !db) return false;
+
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reviews', String(reviewId)));
+                return true;
+            }
+        };
+
+        // Start syncing immediately once module loads
+        initReviewsCloud();
     </script>
 </body>
 </html>
